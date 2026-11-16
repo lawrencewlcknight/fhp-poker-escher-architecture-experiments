@@ -1,5 +1,15 @@
 # FHP UCV-ESCHER Experiments
 
+## Experiment 44: grouped versus ungrouped policy extraction
+
+[Experiment 44](experiments/fhp/exp44_fhp_grouped_policy_ablation/README.md)
+refits policies from the three frozen Experiment 38 48-hour replay states.
+Matched fresh initialisations compare existing grouping, individual replay rows,
+and a group-sampling-matched individual-target control. It includes equal-update
+and equal-fitting-time comparisons, head-to-head play, rule opponents, LBR and
+the established rare-state diagnostics. One Batch controller runs smoke, the
+three source workers and aggregation; no regret or critic training is resumed.
+
 ## Experiment 40: selected 48-hour models across algorithms
 
 [Experiment 40](experiments/fhp/exp40_fhp_threeway_48h/README.md) compares

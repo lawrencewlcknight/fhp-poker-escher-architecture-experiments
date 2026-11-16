@@ -29,6 +29,32 @@ safe trajectory boundary after 6 and 12 effective training hours, then stop.
 The 14-hour Batch limit leaves time for provisioning, installation, policy
 fitting, checkpoint serialization, diagnostics, and upload.
 
+## Experiment 44: grouped policy fitting on the strongest 48-hour configuration
+
+The [complete protocol and launch guide](../experiments/fhp/exp44_fhp_grouped_policy_ablation/README.md)
+compares grouped targets, individual replay rows and a matched-group individual-target
+control on the three frozen Experiment 38 replay states. All fitting starts from
+matched fresh weights; no regret/critic training is resumed. Evaluation includes
+paired head-to-head play, rule opponents, LBR and the published rare-state panel.
+
+After committing/pushing, from this repository root with `PROJECT_ID`, `REGION`,
+`BUCKET` and `SA_EMAIL` set:
+
+```bash
+export REPO_REF="$(git rev-parse HEAD)"
+export RUN_ID="exp44-grouping-$(date -u +%Y%m%d-%H%M%S)"
+export EXP44_PARALLELISM=3
+bash gcp/run_exp44_grouped_policy_ablation.sh smoke-cloud
+bash gcp/run_exp44_grouped_policy_ablation.sh status
+# After smoke succeeds, retain the same RUN_ID and REPO_REF:
+bash gcp/run_exp44_grouped_policy_ablation.sh run
+```
+
+One controller completes the remaining stages without the laptop. Three CPU
+`n2-standard-16` workers are used by default. `resume` reuses successful stages,
+saved fitting optimisers and completed evaluation shards. Final results are in
+`$BUCKET/$RUN_ID/analysis/`; source Experiment 38 checkpoints are never overwritten.
+
 ## Experiment 28: rare-state coverage and learning-path audit
 
 See the [full protocol and output definitions](../experiments/fhp/exp28_fhp_rare_state_audit/README.md).
